@@ -2,6 +2,27 @@
 
 A host-only DeepSeek Harness bundle that keeps the todo list honest while work is running.
 
+## Requirements
+
+- DeepSeek Harness 0.3.0-rc.x (developed and verified against 0.3.0-rc.4, `standard` agent
+  preset with the `todo_write` / `todo_write_plus` tools available).
+- No build step and no bundled UI: the plugin is plain ESM. It imports `zod`,
+  `@deepseek-ai/schemastery` and `@deepseek-ai/dsh-llm`, which the DSH runtime provides.
+
+## Install
+
+1. Clone this repository anywhere outside `$DSH_HOME` (for example `git clone <url> dsh-todo-realtime`).
+2. In DeepSeek Harness open **Plugins → Add plugin** and pick the cloned directory (or, when the
+   `plugin_manager` tool is available, call it with `action: "install_bundle"` and `target` set to
+   the absolute path of the directory). It links the package into the active profile and activates
+   the inserted `todo-realtime` row.
+3. New sessions get the pre-step check immediately. Existing sessions keep running and the check
+   applies from their next model step.
+
+The plugin is configured by the inserted row in the bundle's `cordis.patch.yml`; edit `config`
+there and recompose the plugin (`set_plugin` on its row with `enabled: true`) to apply changes.
+Disable it from the plugin list or with `set_plugin` / `remove_bundle`; nothing else is modified.
+
 ## What it does
 
 The todo panel reads only the last `todo/write` event: the model writes the list. This bundle adds a
