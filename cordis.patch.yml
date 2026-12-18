@@ -1,0 +1,6 @@
+- insert:
+    - id: todo-realtime
+      name: '@local/dsh-todo-realtime'
+      config:
+        intervalSteps: 1
+        maxReminderChars: 2600

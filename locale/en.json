@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Todo realtime watchdog",
+    "description": "Checks recorded todo lists before every model step. When tool work happened after the last todo update and unfinished items remain, it adds a short context reminder asking the agent to reconcile the list (mark verified work completed, keep genuinely active work in progress, rewrite stale items). It never edits the list itself and adds at most one reminder per model step; raise intervalSteps in the plugin config to check less often."
+  }
+}

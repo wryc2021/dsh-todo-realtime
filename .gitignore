@@ -1,0 +1,8 @@
+# dependencies (installed/linked by DSH at runtime)
+node_modules/
+# local runtime / test artifacts
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+_selftest.mjs
